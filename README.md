@@ -4,6 +4,10 @@ Web app that reads weight and body composition from a **Vitafit VT7018 scale** (
 
 Unofficial project, not affiliated with, endorsed by or sponsored by Vitafit, Garmin, Intervals.icu or Apple. Product names and trademarks belong to their respective owners. Use it at your own risk.
 
+| Weighing | Sync | Dark mode |
+|---|---|---|
+| ![Profile form and the body composition of a weighing](docs/screenshots/weighing.png) | ![A weighing sent to Intervals.icu and Garmin Connect](docs/screenshots/sync.png) | ![The weighing screen in dark mode](docs/screenshots/dark.png) |
+
 ## How it works
 
 1. Enter your height, age, sex and athlete mode, the same values as in your Vitafit app profile.
