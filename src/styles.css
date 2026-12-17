@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+@theme {
+    --color-page: #eef2f1;
+    --color-card: #fff;
+    --color-ink: #14211f;
+    --color-muted: #55655f;
+    --color-line: #cbd6d3;
+    --color-accent: #0b6e63;
+    --color-on-accent: #fff;
+    --color-good: #12653a;
+    --color-bad: #a52a1e;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-page: #101716;
+        --color-card: #1a2422;
+        --color-ink: #e6eeec;
+        --color-muted: #9db0ab;
+        --color-line: #35443f;
+        --color-accent: #5cc9b8;
+        --color-on-accent: #08211d;
+        --color-good: #7fd6a2;
+        --color-bad: #ff9d90;
+    }
+}
