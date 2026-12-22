@@ -97,7 +97,7 @@ When **Apple Health** is checked, the app first uploads to the other selected se
 shortcuts://run-shortcut?name=Vitafit%20to%20Health&input=text&text={"weight":68.95,"bmi":22.26,"bodyFat":12.54,"leanBodyMass":60.3}
 ```
 
-(with the JSON URL-encoded). The JSON also carries the metrics that Apple Health does not have, for shortcuts that log them elsewhere, such as a spreadsheet: `skeletalMuscle` (kg), `water` (%), `bone` (kg), `visceralFat`, `metabolicAge`, `bmr` (kcal), `musclePercentage`, `muscle` (kg) and `protein` (%). A value that was not measured is left out.
+(with the JSON URL-encoded). The JSON also carries the metrics that Apple Health does not have: see [Logging every metric to a spreadsheet](#logging-every-metric-to-a-spreadsheet).
 
 Create the shortcut once on the iPhone:
 
@@ -113,6 +113,36 @@ Create the shortcut once on the iPhone:
 6. Run the sync once and allow the shortcut to write to Health when iOS asks.
 
 If Garmin Connect is also connected to Apple Health, weight and body fat may be logged twice for the same weighing: uncheck one of the two.
+
+#### Logging every metric to a spreadsheet
+
+Optional. The same shortcut can also add each weighing as a row of a Numbers spreadsheet in iCloud Drive. These are all the keys it receives; a value that was not measured is left out.
+
+| Key | Metric | Unit |
+|---|---|---|
+| `weight` | Weight | kg |
+| `bmi` | BMI | |
+| `bodyFat` | Body fat | % |
+| `leanBodyMass` | Lean body mass | kg |
+| `skeletalMuscle` | Skeletal muscle | kg |
+| `water` | Body water | % |
+| `bone` | Bone mass | kg |
+| `visceralFat` | Visceral fat | |
+| `metabolicAge` | Metabolic age | years |
+| `bmr` | Basal metabolism | kcal |
+| `musclePercentage` | Muscle | % |
+| `muscle` | Muscle mass | kg |
+| `protein` | Protein | % |
+
+1. In **Numbers**, create a spreadsheet in iCloud Drive with a single table: a header row with **Date** in the first column and then one column per metric, in the order of the table above.
+2. In **Shortcuts**, edit `Vitafit to Health` and add **Add Row to Top or Bottom of Table** (a Numbers action) after the last **Log Health Sample**. It goes last because it may open Numbers.
+3. Choose the spreadsheet, the sheet and the table, and **Bottom**.
+4. Add one value per column, in the same order as the columns:
+   - first value: the **Current Date** variable (the JSON has no date);
+   - each of the others: insert the *Dictionary* returned by **Get Dictionary from Input**, tap it and type the key in **Get Value for Key**, for example `skeletalMuscle`. Keys are case-sensitive.
+5. Run the sync once with **Apple Health** checked, allow access to the spreadsheet if iOS asks, and check that every value is in its column.
+
+If your iOS version does not offer **Get Value for Key**, add one **Get Dictionary Value** per key before the Numbers action, as in step 3 of the previous list, and use its *Dictionary Value*.
 
 ## Deployment
 
