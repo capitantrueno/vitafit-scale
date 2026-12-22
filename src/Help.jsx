@@ -10,7 +10,10 @@ const TOPICS = [
         equivalent to those of the Vitafit app and were checked against real weighings.</>],
     ['Where does my data go?', <>Everything is computed in your browser. For Garmin, the values and your login go through the YAGCC
         server configured for this site, which logs your email address. Intervals.icu is called directly. Apple Health is written
-        by a shortcut on your iPhone. Only what you choose to remember, your profile and the selected services stay in this browser.</>],
+        by a shortcut on your iPhone. Only what you choose to remember, your profile, the selected services and the
+        history of weighings stay in this browser.</>],
+    ['Where is the history kept?', <>Only in this browser: other devices do not see it, and clearing the browser data deletes it.
+        It keeps the values as measured, not the changes made before syncing.</>],
     ['Garmin says “too many requests”', <>Garmin is limiting logins. Wait a few hours and try once. With “Remember me” the app does not log in every
         time. Meanwhile, you can create the .fit file and import it yourself.</>],
     ['How do I set up Intervals.icu and Apple Health?', <>Both need a one-time setup, explained in the project README.</>],

@@ -1,12 +1,21 @@
 import { useState } from 'react';
 import Measure from './Measure.jsx';
 import Sync from './Sync.jsx';
+import History from './History.jsx';
 import Help from './Help.jsx';
+import { useStored } from './useStored.js';
 import * as ui from './ui.js';
 
 export default function App() {
     const [help, setHelp] = useState(false);
     const [weighing, setWeighing] = useState(null); // {id, values, extra}
+    const [history, setHistory] = useStored('history', []); // [{id, values}], oldest first
+
+    function addWeighing(next) {
+        setWeighing(next);
+        navigator.storage?.persist?.(); // asks the browser not to evict the history
+        setHistory((stored) => [...stored, { id: next.id, values: next.values }]);
+    }
 
     return (
         <div className="mx-auto max-w-120 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[calc(1rem+env(safe-area-inset-bottom))]">
@@ -18,8 +27,9 @@ export default function App() {
                 {help && <Help />}
                 {/* hidden, not removed: opening the help must not lose a weighing */}
                 <div hidden={help}>
-                    <Measure onStart={() => setWeighing(null)} onWeighing={setWeighing} />
+                    <Measure onStart={() => setWeighing(null)} onWeighing={addWeighing} />
                     {weighing && <Sync key={weighing.id} weighing={weighing} />}
+                    {history.length > 0 && <History history={history} onDelete={(id) => setHistory((stored) => stored.filter((w) => w.id !== id))} />}
                 </div>
             </main>
             <footer className="text-center text-sm text-muted">

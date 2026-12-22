@@ -4,9 +4,9 @@ Web app that reads weight and body composition from a **Vitafit VT7018 scale** (
 
 Unofficial project, not affiliated with, endorsed by or sponsored by Vitafit, Garmin, Intervals.icu or Apple. Product names and trademarks belong to their respective owners. Use it at your own risk.
 
-| Weighing | Sync | Dark mode |
-|---|---|---|
-| ![Profile form and the body composition of a weighing](docs/screenshots/weighing.png) | ![A weighing sent to Intervals.icu and Garmin Connect](docs/screenshots/sync.png) | ![The weighing screen in dark mode](docs/screenshots/dark.png) |
+| Weighing | Sync | History | Dark mode |
+|---|---|---|---|
+| ![Profile form and the body composition of a weighing](docs/screenshots/weighing.png) | ![A weighing sent to Intervals.icu and Garmin Connect](docs/screenshots/sync.png) | ![Charts of weight, BMI, body fat and other metrics over time](docs/screenshots/history.png) | ![The weighing screen in dark mode](docs/screenshots/dark.png) |
 
 ## How it works
 
@@ -14,6 +14,7 @@ Unofficial project, not affiliated with, endorsed by or sponsored by Vitafit, Ga
 2. Step on the scale barefoot, tap **Connect to scale** and pick "Vitafit Body Fat". On later weighings, if the browser remembers the scale, the app reconnects without the device list.
 3. The app computes the body composition with regression formulas equivalent to those of the Vitafit app, validated against real measurements.
 4. Review the values, choose where to send them and tap **Sync**. If one service fails, tapping **Sync** again sends only what is still pending.
+5. **History** charts every metric over time. The weighings are stored only in this browser (`localStorage`), as measured: other devices do not see them and clearing the browser data deletes them.
 
 The Vitafit app must not have Bluetooth access while you use this one: the scale accepts a single connection.
 
@@ -39,7 +40,7 @@ Web Bluetooth needs HTTPS (or `localhost`) and a compatible browser:
 | Metabolic age | `metabolicAge` | — | — |
 | Basal metabolic rate (kcal) | — | `BMR` (custom) | — |
 
-The app also shows muscle (%) and protein (%), which are not uploaded. Intervals.icu has a built-in `protein` field, but it is the protein eaten that day (nutrition, in grams), not body protein.
+The app also shows muscle (% and kg) and protein (%), which are not uploaded. Intervals.icu has a built-in `protein` field, but it is the protein eaten that day (nutrition, in grams), not body protein.
 
 ## Services
 
@@ -96,7 +97,9 @@ When **Apple Health** is checked, the app first uploads to the other selected se
 shortcuts://run-shortcut?name=Vitafit%20to%20Health&input=text&text={"weight":68.95,"bmi":22.26,"bodyFat":12.54,"leanBodyMass":60.3}
 ```
 
-(with the JSON URL-encoded). Create the shortcut once on the iPhone:
+(with the JSON URL-encoded). The JSON also carries the metrics that Apple Health does not have, for shortcuts that log them elsewhere, such as a spreadsheet: `skeletalMuscle` (kg), `water` (%), `bone` (kg), `visceralFat`, `metabolicAge`, `bmr` (kcal), `musclePercentage`, `muscle` (kg) and `protein` (%). A value that was not measured is left out.
+
+Create the shortcut once on the iPhone:
 
 1. Open **Shortcuts**, tap **+** and name the shortcut exactly `Vitafit to Health`.
 2. Add **Get Dictionary from Input** and set its input to **Shortcut Input**.
