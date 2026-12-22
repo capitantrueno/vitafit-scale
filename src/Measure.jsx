@@ -24,6 +24,9 @@ function toWeighing(r) {
             visceralFat: String(r.visceralFat),
             metabolicAge: String(r.metabolicAge),
             bmr: String(r.bmr),
+            musclePercentage: r.musclePercentage.toFixed(1),
+            muscleKg: r.muscleKg.toFixed(1),
+            proteinPercentage: r.proteinPercentage.toFixed(1),
         },
         extra: `Muscle ${r.musclePercentage.toFixed(1)} % (${r.muscleKg.toFixed(1)} kg) · `
             + `Protein ${r.proteinPercentage.toFixed(1)} % · Impedance ${r.impedance}`,

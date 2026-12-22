@@ -7,7 +7,7 @@ import { intervalsSuccessMessage, intervalsErrorMessage, garminResponseMessage, 
 import { downloadFile, prefersSharing, shareFile } from './fitFile.js';
 import * as ui from './ui.js';
 
-const FIELDS = [
+export const FIELDS = [
     ['bmi', 'BMI', ''],
     ['fatPercentage', 'Body fat', '%'],
     ['skeletalMuscleKg', 'Skeletal muscle', 'kg'],
@@ -127,11 +127,7 @@ export default function Sync({ weighing }) {
                     return;
                 }
                 report('appleHealth', true, 'Apple Health: the weighing was handed to the “Vitafit to Health” shortcut.');
-                window.location.href = appleHealthShortcutUrl({
-                    weightKg: Number(values.weightKg),
-                    bmi: Number(values.bmi),
-                    fatPercentage: Number(values.fatPercentage),
-                });
+                window.location.href = appleHealthShortcutUrl(values);
             }
         });
     };
